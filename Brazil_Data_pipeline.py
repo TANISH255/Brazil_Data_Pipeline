@@ -298,7 +298,7 @@ def run_all(configs:list, stop_on_error:bool = False) -> list[Dict]:
     results = []
     for cfg in configs:
         try:
-            resuults.append(KIND[type(cfg)](cfg).run())
+            results.append(KIND[type(cfg)](cfg).run())
         except Exception as exc:
             log.exception("[%s] FAILED: %s", cfg.name, exc)
             results.append({"pipeline": cfg.name, "error": str(exc)})
